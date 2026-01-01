@@ -76,7 +76,8 @@ export default function ProfileScreen({ navigation }: any) {
       Alert.alert('Validation', 'Phone number is required');
       return;
     }
-    if (!drivingLicense) {
+    // Only require driving license for HOST role
+    if (role === 'HOST' && !drivingLicense) {
       Alert.alert('Validation', 'Please confirm you have a valid driving license');
       return;
     }
@@ -219,18 +220,20 @@ export default function ProfileScreen({ navigation }: any) {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Terms & Consent</Text>
 
-          {/* Driving License */}
-          <Pressable
-            style={styles.checkbox}
-            onPress={() => setDrivingLicense(!drivingLicense)}
-          >
-            <View style={[styles.checkboxBox, drivingLicense && styles.checkboxChecked]}>
-              {drivingLicense && <Text style={styles.checkmark}>✓</Text>}
-            </View>
-            <Text style={styles.checkboxText}>
-              I confirm I have a valid driving license
-            </Text>
-          </Pressable>
+          {/* Driving License - Only for HOST */}
+          {role === 'HOST' && (
+            <Pressable
+              style={styles.checkbox}
+              onPress={() => setDrivingLicense(!drivingLicense)}
+            >
+              <View style={[styles.checkboxBox, drivingLicense && styles.checkboxChecked]}>
+                {drivingLicense && <Text style={styles.checkmark}>✓</Text>}
+              </View>
+              <Text style={styles.checkboxText}>
+                I confirm I have a valid driving license
+              </Text>
+            </Pressable>
+          )}
 
           {/* Privacy Policy */}
           <Pressable

@@ -113,9 +113,9 @@ export default function RiderChatThreadScreen({ navigation, route }: Props) {
 
 const styles = StyleSheet.create({
   header: {
-    paddingTop: Spacing.md,
+    paddingTop: Spacing.xl,
     paddingBottom: Spacing.md,
-    paddingHorizontal: Spacing.md,
+    paddingHorizontal: Spacing.lg,
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.sm,
@@ -124,12 +124,9 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
   },
   headerBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#fff',
+    padding: Spacing.xs,
+    borderRadius: 8,
+    backgroundColor: 'rgba(14,124,102,0.1)',
   },
   headerTitle: { fontSize: 16, fontWeight: '800', color: Colors.text },
   headerSub: { fontSize: 12, fontWeight: '600', color: Colors.textMuted, marginTop: 2 },
