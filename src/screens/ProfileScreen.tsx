@@ -98,11 +98,11 @@ export default function ProfileScreen({ navigation }: any) {
     });
 
     Alert.alert('Success', 'Profile saved!');
-    // If this is during onboarding, go to BankDetails, otherwise go back to Dashboard
+    // If this is during onboarding, go to BankDetails, otherwise go back
     if (initialMissing.current) {
-      navigation.navigate('BankDetails');
+      navigation.navigate('BankDetails', { isOnboarding: true });
     } else {
-      navigation.navigate('Dashboard');
+      navigation.goBack();
     }
   }
 
@@ -110,7 +110,7 @@ export default function ProfileScreen({ navigation }: any) {
     <Screen>
       <View style={styles.header}>
         <Pressable
-          onPress={() => navigation.navigate('Dashboard')}
+          onPress={() => navigation.goBack()}
           style={({ pressed }) => [styles.backButton, pressed && styles.backButtonPressed]}
         >
           <Ionicons name="chevron-back" size={24} color={Colors.brand} />

@@ -6,8 +6,9 @@ import { useAuth } from '../state/AuthContext';
 import { Spacing, Radius } from '../theme/metrics';
 import { Colors } from '../theme/colors';
 
-export default function BankDetailsScreen({ navigation }: any) {
+export default function BankDetailsScreen({ navigation, route }: any) {
   const { role } = useAuth();
+  const isOnboarding = route?.params?.isOnboarding ?? false;
   const [accountHolderName, setAccountHolderName] = useState('');
   const [accountNumber, setAccountNumber] = useState('');
   const [iban, setIban] = useState('');
@@ -22,20 +23,26 @@ export default function BankDetailsScreen({ navigation }: any) {
       Alert.alert('Success', 'Bank details saved!');
     }
     
-    // Navigate based on role
-    if (role === 'HOST') {
-      navigation.navigate('Dashboard');
-    } else if (role === 'RIDER') {
-      navigation.navigate('RiderHome');
+    // If onboarding, go to RiderHome, otherwise go back
+    if (isOnboarding && role === 'RIDER') {
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'RiderHome' }],
+      });
+    } else {
+      navigation.goBack();
     }
   };
 
   const handleSkip = () => {
-    // Skip bank details and go directly to app
-    if (role === 'HOST') {
-      navigation.navigate('Dashboard');
-    } else if (role === 'RIDER') {
-      navigation.navigate('RiderHome');
+    // Skip bank details - if onboarding go to RiderHome, otherwise go back
+    if (isOnboarding && role === 'RIDER') {
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'RiderHome' }],
+      });
+    } else {
+      navigation.goBack();
     }
   };
 
@@ -43,7 +50,7 @@ export default function BankDetailsScreen({ navigation }: any) {
     <Screen>
       <View style={styles.header}>
         <Pressable
-          onPress={() => navigation.navigate(role === 'HOST' ? 'Dashboard' : 'RiderHome')}
+          onPress={() => navigation.goBack()}
           style={({ pressed }) => [styles.backButton, pressed && styles.backButtonPressed]}
         >
           <Ionicons name="chevron-back" size={24} color={Colors.brand} />

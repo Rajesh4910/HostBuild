@@ -77,7 +77,7 @@ export default function RiderChatThreadScreen({ navigation, route }: Props) {
       <FlatList
         data={messages}
         keyExtractor={(m) => m.id}
-        contentContainerStyle={{ padding: Spacing.lg, paddingBottom: Spacing.xl }}
+        contentContainerStyle={{ paddingHorizontal: Spacing.sm, paddingVertical: Spacing.md, paddingBottom: Spacing.xl }}
         renderItem={({ item }) => {
           const mine = item.from === 'RIDER';
           return (

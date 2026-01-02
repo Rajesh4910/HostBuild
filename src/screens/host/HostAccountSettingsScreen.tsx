@@ -86,7 +86,7 @@ export default function HostAccountSettingsScreen({ navigation }: any) {
     <Screen>
       <View style={styles.header}>
         <Pressable
-          onPress={() => navigation.navigate('Dashboard')}
+          onPress={() => navigation.goBack()}
           style={({ pressed }) => [styles.backButton, pressed && styles.backButtonPressed]}
         >
           <Ionicons name="chevron-back" size={24} color={Colors.brand} />
